@@ -1,0 +1,16 @@
+# Only the files named here can ever be uploaded. Scans, results and logs stay on this computer.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE.txt
+!/server.py
+!/scans.py
+!/surfaces.py
+!/icon.py
+!/open.sh
+!/make_demo.py
+!/demo.js
+!/web/
+!/docs/
+.DS_Store
+__pycache__/

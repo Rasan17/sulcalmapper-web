@@ -1,0 +1,8 @@
+Copyright (c) 2026 Ganesalingam Narenthiran. All rights reserved.
+
+The code in this repository may be read here. No permission is given to copy, change, share or reuse it.
+
+This does not cover the example MRI scan and pictures made from it (docs/data, web/icon.png, docs/icon.png).
+They come from the ReMIND collection, The Cancer Imaging Archive, by Juvekar P, et al., and are used under the
+Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
+Changes made: resampled, tumour outline, names, colours and 3D surfaces added.

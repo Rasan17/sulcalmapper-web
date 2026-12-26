@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SulcalMapper Web: viewing demo</title>
+<meta name="description" content="Coloured sulci and gyri on one public MRI scan with a brain tumour. A viewing demo, for education and research only.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="demo">
+<aside id="panel">
+  <header><h1>SulcalMapper <span>Web</span></h1><button id="quit" class="quiet" hidden>Close the app</button></header>
+  <p class="warn">For education and research only. Not validated. Not for clinical use.</p>
+  <p id="lost" class="bad" hidden>The app has stopped. Double-click SulcalMapper Web to open it again, then reload this page.</p>
+
+  <section id="s1" hidden><h2>1. Choose the T1 scan</h2>
+    <div class="row"><button data-file="T1">Scan file…</button><button data-folder="T1">Hospital folder (DICOM)…</button></div>
+    <p id="T1-note" class="note" aria-live="polite"></p><div id="T1-list" class="list" hidden></div></section>
+
+  <section id="s2" hidden><h2>2. Choose the T2 scan</h2>
+    <div class="row"><button data-file="T2">Scan file…</button><button data-folder="T2">Hospital folder (DICOM)…</button></div>
+    <p id="T2-note" class="note" aria-live="polite"></p><div id="T2-list" class="list" hidden></div></section>
+  <p class="small" hidden>Your browser may use the word “upload”. The scan goes only to this app on your own computer, never to the internet.</p>
+
+  <section id="s3" hidden><h2>3. Outline the tumour</h2>
+    <div class="row"><button id="draw">Draw it</button><button id="maskfile">Use an outline file…</button></div>
+    <div id="tools" hidden>
+      <div class="row"><button id="paint" aria-pressed="true">Paint</button><button id="erase" aria-pressed="false">Erase</button><button id="undo">Undo</button><button id="clear">Clear all</button></div>
+      <label class="slide">Brush size <input id="brush" type="range" min="2" max="40" value="12"><output id="brushout">12 mm</output></label>
+    </div>
+    <p id="mask-note" class="note" aria-live="polite"></p></section>
+
+  <section id="s4" hidden><h2>4. Name the sulci</h2>
+    <input id="label" type="text" maxlength="40" autocomplete="off" aria-label="Short label" placeholder="Short label (do not type a patient's name)">
+    <button id="go">Name the sulci</button>
+    <div id="bar" hidden><i></i></div>
+    <p id="msg" class="note" aria-live="polite"></p>
+    <button id="stop" hidden>Stop</button></section>
+
+  <section id="s5"><h2>Example result</h2>
+    <p id="side" class="note">Nothing yet.</p>
+    <div id="result" hidden>
+      <div class="row views"><button data-view="sulci">Sulcus names</button><button data-view="confidence">How sure?</button><button data-view="plain">Plain scan</button></div>
+      <div class="row views" id="gyributtons"><button data-view="surface">Gyri: brain surface</button><button data-view="gyri">Gyri: on the scan</button></div>
+      <p id="key" class="note" aria-live="polite"></p>
+      <table id="sulcitable"><thead><tr><th>Sulcus</th><th>Tumour side</th><th>How sure</th><th></th></tr></thead><tbody></tbody></table>
+      <table id="gyritable" hidden><thead><tr><th>Gyrus (same colour on both sides)</th><th>On the tumour side</th></tr></thead><tbody></tbody></table>
+    </div></section>
+
+  <section id="s6" hidden><h2>Earlier results</h2><div id="cases" class="list"></div></section>
+  <button id="again" hidden>Start again with a new scan</button>
+  <input id="file" type="file" hidden><input id="folder" type="file" webkitdirectory hidden>
+  <section class="about"><h2>About this demo</h2>
+    <p>This page shows one finished result. You cannot add your own scan here: the full app runs only on its author's laptop, so that scans stay private. The names were made by a computer and some are wrong or missing, especially near the tumour.</p>
+    <p>Move through the slices with the sliders. Drag the 3D brain to turn it.</p>
+    <p><b>Scan.</b> Anonymous scan from the public ReMIND collection, The Cancer Imaging Archive, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes made: resampled, tumour outline, names, colours and 3D surfaces added. Juvekar P, et al. <a href="https://doi.org/10.7937/3RAG-D070">Dataset, 2023</a>; <a href="https://doi.org/10.1038/s41597-024-03295-z">Scientific Data, 2024</a>.</p>
+    <p><b>Methods.</b> Gyrus labels: <a href="https://github.com/Deep-MI/FastSurfer">FastSurfer</a>. Tumour filling: <a href="https://doi.org/10.1162/imag_a_00446">FastSurfer-LIT</a>.</p>
+    <p>Concept and direction: Dr Ganesalingam Narenthiran, Neurosurgeon. Code: Claude (Anthropic). © 2026 Ganesalingam Narenthiran. All rights reserved. The scan belongs to its creators.</p></section>
+</aside>
+
+<main id="stage" data-layout="empty">
+  <div id="hello"><h2>Loading the example scan…</h2><p>About 10 MB. This can take a moment on a phone.</p></div>
+  <canvas id="gl"></canvas>
+</main>
+<script src="view.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

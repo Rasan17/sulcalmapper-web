@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SulcalMapper Web</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="panel">
+  <header><h1>SulcalMapper <span>Web</span></h1><button id="quit" class="quiet">Close the app</button></header>
+  <p class="warn">Research only. Do not use for treatment or surgery. Check every name yourself.</p>
+  <p id="lost" class="bad" hidden>The app has stopped. Double-click SulcalMapper Web to open it again, then reload this page.</p>
+
+  <section id="s1"><h2>1. Choose the T1 scan</h2>
+    <div class="row"><button data-file="T1">Scan file…</button><button data-folder="T1">Hospital folder (DICOM)…</button></div>
+    <p id="T1-note" class="note" aria-live="polite"></p><div id="T1-list" class="list" hidden></div></section>
+
+  <section id="s2"><h2>2. Choose the T2 scan</h2>
+    <div class="row"><button data-file="T2">Scan file…</button><button data-folder="T2">Hospital folder (DICOM)…</button></div>
+    <p id="T2-note" class="note" aria-live="polite"></p><div id="T2-list" class="list" hidden></div></section>
+  <p class="small">Your browser may use the word “upload”. The scan goes only to this app on your own computer, never to the internet.</p>
+
+  <section id="s3"><h2>3. Outline the tumour</h2>
+    <div class="row"><button id="draw">Draw it</button><button id="maskfile">Use an outline file…</button></div>
+    <div id="tools" hidden>
+      <div class="row"><button id="paint" aria-pressed="true">Paint</button><button id="erase" aria-pressed="false">Erase</button><button id="undo">Undo</button><button id="clear">Clear all</button></div>
+      <label class="slide">Brush size <input id="brush" type="range" min="2" max="40" value="12"><output id="brushout">12 mm</output></label>
+    </div>
+    <p id="mask-note" class="note" aria-live="polite"></p></section>
+
+  <section id="s4"><h2>4. Name the sulci</h2>
+    <input id="label" type="text" maxlength="40" autocomplete="off" aria-label="Short label" placeholder="Short label (do not type a patient's name)">
+    <button id="go">Name the sulci</button>
+    <div id="bar" hidden><i></i></div>
+    <p id="msg" class="note" aria-live="polite"></p>
+    <button id="stop" hidden>Stop</button></section>
+
+  <section id="s5"><h2>5. The result</h2>
+    <p id="side" class="note">Nothing yet.</p>
+    <div id="result" hidden>
+      <div class="row views"><button data-view="sulci">Sulcus names</button><button data-view="confidence">How sure?</button><button data-view="plain">Plain scan</button></div>
+      <div class="row views" id="gyributtons"><button data-view="surface">Gyri: brain surface</button><button data-view="gyri">Gyri: on the scan</button></div>
+      <p id="key" class="note" aria-live="polite"></p>
+      <table id="sulcitable"><thead><tr><th>Sulcus</th><th>Tumour side</th><th>How sure</th><th></th></tr></thead><tbody></tbody></table>
+      <table id="gyritable" hidden><thead><tr><th>Gyrus (same colour on both sides)</th><th>On the tumour side</th></tr></thead><tbody></tbody></table>
+    </div></section>
+
+  <section id="s6"><h2>Earlier results</h2><div id="cases" class="list"></div></section>
+  <button id="again">Start again with a new scan</button>
+  <input id="file" type="file" hidden><input id="folder" type="file" webkitdirectory hidden>
+</aside>
+
+<main id="stage" data-layout="empty">
+  <div id="hello"><h2>Start with step 1, on the left</h2><p>Choose a detailed 3D T1 scan, or open an earlier result to look around.</p></div>
+  <canvas id="gl"></canvas>
+</main>
+<script src="/view.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
