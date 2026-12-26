@@ -4,20 +4,24 @@ A research app that tries to name the main sulci and gyri on an MRI scan when a 
 
 **[Open the online viewing demo](https://rasan17.github.io/sulcalmapper-web/)**
 
+**[Download SulcalMapper Desktop for Mac](https://github.com/Rasan17/sulcalmapper-web/releases/tag/desktop-v1.0)** (1.17 GB; Apple chip, M1 or later; macOS 14 or later)
+
 > **For education and research only.** Not validated. Not for clinical use or clinical decision-making. It often misses sulci close to a tumour, and it does not show where speech or movement is.
 
-| | Online demo | Full app |
+| | Online demo | Mac app |
 |---|---|---|
-| Where it runs | Any modern browser | Its author's laptop only |
+| Where it runs | Any modern browser | Your own Mac |
 | Scan | One public example | Your own choice |
-| Naming the sulci and gyri | Already done | Done on the laptop |
-| Adding your own scan | No | Yes, and it never leaves the laptop |
+| Naming the sulci and gyri | Already done | Done on your Mac |
+| Adding your own scan | No | Yes, and it never leaves your Mac |
 
 ## What is in this repository
 
 The web app: its browser pages (`web/`), its small local server (`server.py`, `scans.py`, `surfaces.py`) and the online demo (`docs/`).
 
-The naming engine is **not** included, so the full app will not run from this repository alone. There is no installer.
+The naming engine is **not** among these files, so the web app will not name new scans from them alone. To name your own scans, use the Mac app above, which has the engine inside. There is no Windows version.
+
+The Mac app is not registered with Apple, so your Mac will block it at first. `READ ME FIRST.txt`, inside the download, explains what to do.
 
 ## Credits
 
