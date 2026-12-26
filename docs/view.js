@@ -130,7 +130,7 @@ const GL = {
   clear() { for (const m of Object.values(this.meshes)) { m.bufs.forEach(b => this.g.deleteBuffer(b)); this.g.deleteVertexArray(m.vao); } this.meshes = {}; },
   draw() { if (!this.wait) { this.wait = true; requestAnimationFrame(() => { this.wait = false; this.paint(); }); } },
   paint() {
-    if (!this.ok) return; const g = this.g, c = g.canvas, d = devicePixelRatio || 1, W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d); if (!W) return; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    if (!this.ok || !this.g) return; const g = this.g, c = g.canvas, d = devicePixelRatio || 1, W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d); if (!W) return; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     g.disable(g.SCISSOR_TEST); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.enable(g.SCISSOR_TEST); g.useProgram(this.p); const B = c.getBoundingClientRect();
     for (const s of Object.values(this.solids)) {
       const b = s.box.getBoundingClientRect(); if (!b.width) continue; const x = Math.round((b.left - B.left) * d), y = Math.round((B.bottom - b.bottom) * d), w = Math.round(b.width * d), h = Math.round(b.height * d);
